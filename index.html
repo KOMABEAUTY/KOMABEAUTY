@@ -1,311 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KOMA BEAUTY — Produits cosmétiques et capillaires, catalogue</title>
-  <meta name="description" content="Catalogue KOMA BEAUTY : savons noirs, ghassoul, huiles, soins capillaires et accessoires inspirés des rituels de beauté marocains. Commande par WhatsApp.">
-  <meta name="theme-color" content="#7d1a3d">
-  <link rel="icon" href="data:,">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e7">
+<meta name="description" content="KOMA BEAUTY — rituels de beauté inspirés du Maroc. Savon noir beldi, huiles précieuses, ghassoul et soins naturels livrés au Sénégal, en Guinée et au Maroc.">
+<title>KOMA BEAUTY — La beauté en rituel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#catalogue">Aller au catalogue</a>
-
-  <!-- 1. EN-TÊTE -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#accueil" aria-label="KOMA BEAUTY, retour à l’accueil">
-        <!--
-          LOGO : remplacez le fichier assets/logo-koma-beauty.png par le fichier officiel de la marque.
-          Si l’image est introuvable, le nom « Koma Beauty » s’affiche en texte (voir script.js).
-        -->
-        <img src="assets/logo-koma-beauty.png" alt="Koma Beauty" width="640" height="389">
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#catalogue">Catalogue</a></li>
-          <li><a href="#categories">Catégories</a></li>
-          <li><a href="#rituel">Rituel hammam</a></li>
-          <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#commande">Commander</a></li>
-        </ul>
-      </nav>
-
-      <a class="btn btn-primary header-contact" href="#contact">Nous contacter</a>
-    </div>
-  </header>
-
-  <main id="contenu">
-    <!-- 2. BANNIÈRE D’ACCUEIL -->
-    <section id="accueil" class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <h1>Des rituels de soin, du hammam aux cheveux</h1>
-          <p class="lead">
-            Savons noirs, ghassoul, eaux florales, huiles et soins capillaires :
-            parcourez le catalogue KOMA BEAUTY, lisez les conseils d’utilisation
-            de chaque produit et demandez votre commande par WhatsApp.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalogue">Voir le catalogue</a>
-            <a class="btn btn-ghost" href="#rituel">Découvrir le rituel hammam</a>
-          </div>
-        </div>
-
-        <!-- Emplacement photo d’ambiance : renseignez CONFIG.heroImage dans script.js -->
-        <div class="hero-arch" id="hero-visual" role="img"
-             aria-label="Emplacement pour une photo d’ambiance de la marque, image temporaire">
-          <p class="hero-arch-caption">
-            Photo de la marque à ajouter ici
-            <span>Image temporaire</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. CATÉGORIES -->
-    <section id="categories" class="section">
-      <div class="container">
-        <h2>Choisir par catégorie</h2>
-        <p class="section-intro">Touchez une catégorie pour filtrer le catalogue.</p>
-        <div class="category-grid" id="category-grid"></div>
-      </div>
-    </section>
-
-    <!-- 4, 5. CATALOGUE, RECHERCHE ET FILTRES -->
-    <section id="catalogue" class="section section-tinted">
-      <div class="container">
-        <h2>Le catalogue</h2>
-        <p class="section-intro">
-          Chaque produit a sa fiche : usage, mode d’emploi et précautions.
-          Les informations sont indicatives : suivez toujours l’étiquette du produit vendu.
-        </p>
-
-        <div class="controls">
-          <div class="search">
-            <label for="search-input">Rechercher un produit par son nom</label>
-            <input id="search-input" type="search" placeholder="Par exemple : argan, ghassoul, savon noir" autocomplete="off">
-          </div>
-
-          <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
-        </div>
-
-        <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
-
-        <div class="product-grid" id="product-grid"></div>
-
-        <div class="empty" id="empty-state" hidden>
-          <p>Aucun produit ne correspond à votre recherche.</p>
-          <button class="btn btn-ghost" type="button" id="reset-filters">Tout afficher</button>
-        </div>
-
-        <noscript>
-          <p class="noscript">Le catalogue nécessite JavaScript. Activez-le dans votre navigateur pour afficher les produits.</p>
-        </noscript>
-      </div>
-    </section>
-
-    <!-- 7. RITUEL HAMMAM À LA MAISON -->
-    <section id="rituel" class="section">
-      <div class="container ritual">
-        <div class="ritual-head">
-          <h2>Le rituel hammam à la maison</h2>
-          <p class="section-intro">
-            Un exemple général, à adapter à votre peau et aux étiquettes de vos produits.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <h3>Humidifier la peau</h3>
-            <p>Prenez une douche tiède et humidifiez la peau.</p>
-          </li>
-          <li>
-            <h3>Appliquer le savon noir beldi</h3>
-            <p>Étalez-le sur le corps selon l’étiquette, puis rincez.</p>
-          </li>
-          <li>
-            <h3>Utiliser le gant kessa</h3>
-            <p>Passez-le doucement, sans frotter excessivement une même zone.</p>
-          </li>
-          <li>
-            <h3>Appliquer le ghassoul</h3>
-            <p>Préparé en pâte, puis rincé soigneusement, uniquement si le produit convient à la zone concernée.</p>
-          </li>
-          <li>
-            <h3>Terminer en douceur</h3>
-            <p>Une eau florale cosmétique et quelques gouttes d’huile d’argan, si votre peau les tolère.</p>
-          </li>
-        </ol>
-
-        <aside class="ritual-note" aria-label="Précautions pour le rituel">
-          <p>
-            Une exfoliation douce et occasionnelle suffit généralement. Évitez le gommage sur une peau
-            irritée, abîmée, brûlée par le soleil ou récemment épilée.
-          </p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 8. À PROPOS -->
-    <section id="a-propos" class="section section-tinted">
-      <div class="container about">
-        <h2>À propos de KOMA BEAUTY</h2>
-        <div>
-          <p>
-            KOMA BEAUTY propose des produits cosmétiques et capillaires : soins du corps pour le rituel
-            hammam, huiles, soins capillaires et accessoires, présentés ici dans un catalogue simple à parcourir.
-          </p>
-          <p>
-            L’histoire de la marque, l’origine des produits, leur fabrication et leurs éventuelles
-            certifications seront ajoutées ici une fois confirmées par KOMA BEAUTY.
-          </p>
-          <p class="provisional">Texte provisoire, à remplacer par la présentation de la marque.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMENT COMMANDER -->
-    <section id="commande" class="section">
-      <div class="container ritual">
-        <div class="ritual-head">
-          <h2>Comment commander</h2>
-          <p class="section-intro">
-            Il n’y a pas de paiement en ligne : tout se confirme avec nous sur WhatsApp.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <h3>Choisissez un produit</h3>
-            <p>Parcourez le catalogue et ouvrez la fiche du produit qui vous intéresse.</p>
-          </li>
-          <li>
-            <h3>Envoyez le message WhatsApp</h3>
-            <p>Touchez « Commander sur WhatsApp » : le message s’écrit avec le nom du produit. Il ne vous reste qu’à l’envoyer.</p>
-          </li>
-          <li>
-            <h3>On confirme avec vous</h3>
-            <p>Disponibilité, prix final, frais de livraison et paiement, dans la même conversation.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- QUESTIONS FRÉQUENTES (textes à adapter si besoin) -->
-    <section id="faq" class="section section-tinted">
-      <div class="container">
-        <h2>Questions fréquentes</h2>
-        <div class="faq-list">
-          <details>
-            <summary>Comment passer commande ?</summary>
-            <p>Ouvrez la fiche du produit, puis touchez « Commander sur WhatsApp ». Le message s’écrit avec le nom du produit : il ne vous reste qu’à l’envoyer. Nous confirmons ensuite la disponibilité, le prix final et le délai.</p>
-          </details>
-          <details>
-            <summary>Où livrez-vous ?</summary>
-            <p>Au Sénégal. Les frais de livraison sont confirmés selon votre ville.</p>
-          </details>
-          <details>
-            <summary>Comment payer ?</summary>
-            <p>Paiement à la livraison, Wave ou Orange Money. Le mode de paiement est confirmé avec vous sur WhatsApp.</p>
-          </details>
-          <details>
-            <summary>Les produits conviennent-ils aux peaux sensibles ?</summary>
-            <p>Chaque peau est unique. Faites toujours un petit test dans le pli du coude 24 h avant la première utilisation, surtout pour les huiles et les masques, et arrêtez l’utilisation en cas de réaction.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. CONTACT ET COMMANDE -->
-    <section id="contact" class="section">
-      <div class="container contact">
-        <div>
-          <h2>Contact et commande</h2>
-          <p class="section-intro">
-            Ouvrez la fiche d’un produit, puis écrivez-nous sur WhatsApp : le message est prérempli avec
-            le nom du produit. Rien n’est envoyé tant que vous n’avez pas validé le message dans WhatsApp.
-          </p>
-          <p id="price-note" class="small"></p>
-        </div>
-
-        <div class="contact-panel">
-          <div id="contact-actions"></div>
-          <ul class="contact-list" id="contact-list"></ul>
-          <p id="delivery-info" class="small" hidden></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 10. PIED DE PAGE -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Koma Beauty</p>
-        <p class="small">Produits cosmétiques et capillaires</p>
-      </div>
-
-      <nav aria-label="Navigation du pied de page">
-        <ul>
-          <li><a href="#catalogue">Catalogue</a></li>
-          <li><a href="#rituel">Rituel hammam</a></li>
-          <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#commande">Comment commander</a></li>
-          <li><a href="#faq">Questions fréquentes</a></li>
-          <li><a href="#contact">Contact et commande</a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <ul class="footer-contact" id="footer-contact"></ul>
-      </div>
-    </div>
-    <div class="container">
-      <p class="caution">
-        Les informations sont indicatives. Suivez toujours l’étiquette du produit vendu et arrêtez
-        l’utilisation en cas de réaction. Les conseils d’utilisation ne remplacent pas l’avis d’un
-        professionnel de santé.
-      </p>
-    </div>
-  </footer>
-
-  <!-- FICHE PRODUIT (ouverte par le bouton « Découvrir ») -->
-  <dialog id="product-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-scroll">
-      <button class="dialog-close" type="button" id="dialog-close">Fermer</button>
-      <div class="dialog-grid">
-        <div id="dialog-photo"></div>
-        <div class="dialog-content">
-          <p class="dialog-cat" id="dialog-cat"></p>
-          <h2 id="dialog-title"></h2>
-          <div class="badges" id="dialog-badges"></div>
-          <p class="price" id="dialog-price"></p>
-
-          <h3>À quoi sert ce produit</h3>
-          <p id="dialog-usage"></p>
-
-          <h3>Mode d’emploi</h3>
-          <p id="dialog-mode"></p>
-
-          <h3>Précautions</h3>
-          <p class="precautions" id="dialog-precautions"></p>
-
-          <p class="label-note">
-            Les informations sont indicatives. Suivez toujours l’étiquette du produit vendu et arrêtez
-            l’utilisation en cas de réaction.
-          </p>
-
-          <div id="dialog-actions" class="dialog-actions"></div>
-        </div>
-      </div>
-    </div>
-  </dialog>
-</body>
-</html>
+<div class="announcement"><span>Un rituel venu du Maroc, tout près de toi.</span><span>Livraison Sénégal · Guinée · Maroc</span></div>
+<header class="header" id="top">
+  <a class="wordmark" href="#top" aria-label="Koma Beauty, accueil"><img class="brand-logo" src="assets/koma-logo-complet.png" alt="Koma Beauty, produits cosmétiques et capillaires"></a>
+  <nav class="nav" id="main-nav"><a href="#univers">Nos essentiels</a><a href="#rituel">Le rituel</a><a href="#histoire">Notre histoire</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions"><label class="country-select"><span class="sr-only">Pays de livraison</span><select id="country" aria-label="Pays de livraison"><option value="SN">🇸🇳 Sénégal</option><option value="GN">🇬🇳 Guinée</option><option value="MA">🇲🇦 Maroc</option></select></label><button class="icon-btn" id="favorites-open" aria-label="Voir les favoris">♡<span class="count" id="fav-count">0</span></button><button class="icon-btn bag-trigger" id="cart-open" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="count" id="cart-count">0</span></button><button class="menu-trigger" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-image" role="img" aria-label="Arcade sculptée d'un riad marocain"></div><div class="hero-shade"></div>
+ <div class="hero-content"><p class="eyebrow light">Rituels de beauté · Héritage marocain</p><h1>La beauté<br>en <em>rituel.</em></h1><p class="hero-copy">Des gestes simples, des ingrédients précieux. Retrouve chez toi la douceur du hammam et l'éclat des soins naturels.</p><div class="hero-links"><a class="button button-light" href="#univers">Découvrir les essentiels <span>↗</span></a><a class="text-link light-link" href="#rituel">Entrer dans le rituel <span>↓</span></a></div></div>
+ <div class="hero-note"><span>01 — 06</span><span>Une beauté qui prend son temps</span></div>
+</section>
+<div class="marquee" aria-label="Nos ingrédients"><div>ARGAN <b>✳</b> BELDI <b>✳</b> GHASSOUL <b>✳</b> FLEUR D’ORANGER <b>✳</b> NIGELLE <b>✳</b> ARGILE <b>✳</b> ARGAN <b>✳</b> BELDI <b>✳</b> GHASSOUL <b>✳</b> FLEUR D’ORANGER <b>✳</b></div></div>
+<section class="section intro" id="histoire"><div class="section-kicker">01 / L’univers Koma</div><div class="intro-main"><p class="eyebrow">L'héritage, dans chaque geste</p><h2>Le soin comme<br><em>un retour à soi.</em></h2></div><div class="intro-aside"><p>Inspirée des gestes ancestraux du hammam marocain, KOMA BEAUTY célèbre une beauté sincère : des textures généreuses, des ingrédients bruts et le plaisir de prendre son temps.</p><a class="text-link" href="#rituel">Découvrir notre approche <span>↗</span></a></div></section>
+<section class="section categories" id="univers"><div class="section-heading"><div><div class="section-kicker">02 / Nos essentiels</div><h2>Choisis ton <em>rituel.</em></h2></div><a class="text-link desktop-only" href="#products">Tout le rituel <span>↘</span></a></div>
+<div class="category-grid">
+<a class="category-card cat-1" href="#products" data-category="savons"><span class="cat-num">01</span><div><span class="eyebrow light">Le geste originel</span><h3>Savons<br>noirs</h3><span class="cat-link">Explorer ↗</span></div></a>
+<a class="category-card cat-2" href="#products" data-category="hammam"><span class="cat-num">02</span><div><span class="eyebrow light">Le bain de vapeur</span><h3>Rituel<br>hammam</h3><span class="cat-link">Explorer ↗</span></div></a>
+<a class="category-card cat-3" href="#products" data-category="huiles"><span class="cat-num">03</span><div><span class="eyebrow light">Le précieux essentiel</span><h3>Huiles<br>naturelles</h3><span class="cat-link">Explorer ↗</span></div></a>
+<a class="category-card cat-4" href="#products" data-category="masques"><span class="cat-num">04</span><div><span class="eyebrow light">La terre bienfaisante</span><h3>Argiles &<br>poudres</h3><span class="cat-link">Explorer ↗</span></div></a>
+</div><div class="category-foot"><span>Des trésors simples, inspirés par la terre et les traditions du Maroc.</span><a href="#products" class="text-link mobile-only">Voir tous les produits ↘</a></div></section>
+<section class="products-section" id="products"><div class="section products-inner"><div class="section-heading"><div><div class="section-kicker">03 / Sélection Koma</div><h2>Les coups de <em>cœur.</em></h2></div><div class="product-controls"><div class="filter-list" role="group" aria-label="Filtrer les produits"><button class="filter active" data-filter="all">Tout</button><button class="filter" data-filter="huiles">Huiles</button><button class="filter" data-filter="savons">Savons</button><button class="filter" data-filter="hammam">Hammam</button></div></div></div><div class="product-grid" id="product-grid"></div><div class="products-foot"><span>Prix indicatifs · Disponibilité et livraison confirmées sur WhatsApp.</span><a class="text-link" href="https://wa.me/221789924266" target="_blank" rel="noopener">Une question ? Écris-nous <span>↗</span></a></div></div></section>
+<section class="ritual-section" id="rituel"><div class="ritual-photo"></div><div class="ritual-copy"><div class="section-kicker">04 / Le rituel du hammam</div><p class="eyebrow">Un moment rien qu'à toi</p><h2>Quatre gestes.<br><em>Tout ralentit.</em></h2><p class="ritual-intro">Retrouve le plaisir d'un rituel complet, à la maison. La vapeur ouvre le moment ; les soins font le reste.</p><ol class="ritual-steps"><li><span>01</span><div><b>Préparer</b><p>Une douche bien chaude pour ouvrir les pores et délier le corps.</p></div></li><li><span>02</span><div><b>Appliquer</b><p>Le savon noir beldi enveloppe la peau d'une texture douce et généreuse.</p></div></li><li><span>03</span><div><b>Exfolier</b><p>Avec le gant kessa, masse en mouvements longs puis rince abondamment.</p></div></li><li><span>04</span><div><b>Nourrir</b><p>Un masque au ghassoul, puis quelques gouttes d'huile d'argan.</p></div></li></ol><a class="button button-dark" href="#products" data-filter-link="hammam">Composer mon rituel <span>↗</span></a></div></section>
+<section class="ingredients section"><div class="ingredients-head"><div><div class="section-kicker">05 / Le meilleur de la nature</div><h2>La terre offre.<br><em>La peau reçoit.</em></h2></div><p>Des ingrédients familiers, choisis pour leur douceur et leur place dans les traditions de soin marocaines.</p></div><div class="ingredient-grid"><article class="ingredient-card"><div class="ingredient-img argan"></div><div class="ingredient-meta"><span>01 — Nourrir</span><a href="#products">↗</a></div><h3>Argan</h3><p>Quelques gouttes pour un rituel nourrissant, de la tête aux pieds.</p></article><article class="ingredient-card"><div class="ingredient-img rose"></div><div class="ingredient-meta"><span>02 — Rafraîchir</span><a href="#products">↗</a></div><h3>Rose</h3><p>Une eau florale légère pour apporter une touche de fraîcheur.</p></article><article class="ingredient-card"><div class="ingredient-img ghassoul"></div><div class="ingredient-meta"><span>03 — Purifier</span><a href="#products">↗</a></div><h3>Ghassoul</h3><p>Une argile minérale à préparer en masque pour le corps et les cheveux.</p></article></div></section>
+<section class="routine"><div class="routine-card"><div class="routine-copy"><div class="section-kicker">06 / Ton rituel, à toi</div><h2>On t'aide à trouver<br><em>ton essentiel.</em></h2><p>Dis-nous ce qui te ferait du bien. On te suggère quelques soins, sans compliquer les choses.</p></div><form id="routine-form" class="routine-form"><fieldset><legend>Quelle zone veux-tu chouchouter ?</legend><div class="choice-row"><label><input type="checkbox" name="zone" value="Visage"><span>Visage</span></label><label><input type="checkbox" name="zone" value="Corps"><span>Corps</span></label><label><input type="checkbox" name="zone" value="Cheveux"><span>Cheveux</span></label></div></fieldset><fieldset><legend>Quel moment t'attire ?</legend><select id="routine-mood"><option value="douceur">Un moment de douceur</option><option value="hammam">Le rituel hammam</option><option value="eclat">Une touche d'éclat</option></select></fieldset><button class="button button-dark" type="submit">Trouver mon rituel <span>↗</span></button><p class="routine-result" id="routine-result" aria-live="polite"></p></form></div></section>
+<section class="delivery section"><div class="delivery-intro"><div class="section-kicker">07 / Koma près de toi</div><h2>Le Maroc à<br><em>ta porte.</em></h2><p>Choisis ton pays, et nous préparons ta commande ensemble sur WhatsApp. Les frais de livraison sont confirmés selon ta ville.</p></div><div class="country-cards"><article><span class="flag">🇸🇳</span><div><h3>Sénégal</h3><p>Paiement à la livraison<br>Wave · Orange Money</p><a href="https://wa.me/221789924266" target="_blank" rel="noopener">+221 78 992 42 66 ↗</a></div></article><article><span class="flag">🇬🇳</span><div><h3>Guinée</h3><p>Paiement à la livraison<br>Orange Money · MTN MoMo</p><a href="https://wa.me/224629520406" target="_blank" rel="noopener">+224 629 52 04 06 ↗</a></div></article><article><span class="flag">🇲🇦</span><div><h3>Maroc</h3><p>Paiement à la livraison<br>Virement bancaire</p><a href="https://wa.me/212726702310" target="_blank" rel="noopener">+212 726 70 23 10 ↗</a></div></article></div></section>
+<section class="faq-section section" id="faq"><div class="faq-title"><div class="section-kicker">08 / Besoin de savoir</div><h2>Les questions<br><em>essentielles.</em></h2><p>Une autre question ? <a href="https://wa.me/221789924266" target="_blank" rel="noopener">Nous sommes là ↗</a></p></div><div class="faq-list"><details><summary>Comment passer commande ? <span>＋</span></summary><p>Ajoute tes essentiels au panier puis choisis « Commander sur WhatsApp ». Ton message sera préparé avec les produits et la quantité ; nous confirmerons ensuite la disponibilité, la livraison et le paiement.</p></details><details><summary>Dans quels pays livrez-vous ? <span>＋</span></summary><p>Nous livrons au Sénégal, en Guinée et au Maroc. Choisis ton pays en haut de page pour afficher les prix dans ta monnaie et joindre la bonne équipe.</p></details><details><summary>Comment utiliser les soins ? <span>＋</span></summary><p>Chaque peau est unique. Suis les conseils d'utilisation fournis avec ton soin et fais un test sur une petite zone 24 heures avant la première utilisation.</p></details><details><summary>Les produits sont-ils adaptés aux peaux sensibles ? <span>＋</span></summary><p>Les soins naturels ne conviennent pas nécessairement à tout le monde. Vérifie la liste des ingrédients et teste toujours le produit sur une petite zone avant usage.</p></details><details><summary>Comment suivre ma commande ? <span>＋</span></summary><p>Après confirmation sur WhatsApp, notre équipe te tiendra au courant de la préparation et de la livraison de ta commande.</p></details></div></section>
+<section class="closing"><div class="closing-image"></div><div class="closing-copy"><p class="eyebrow light">KOMA BEAUTY · Héritage & soin</p><h2>Prends le temps<br><em>de toi.</em></h2><a class="button button-light" href="#products">Découvrir les essentiels <span>↗</span></a></div></section>
+<section class="contact-section section" id="contact"><div class="section-kicker">09 / Parlons de ton rituel</div><div class="contact-grid"><div class="contact-copy"><p class="eyebrow">KOMA BEAUTY est à ton écoute</p><h2>Contact &amp;<br><em>commande.</em></h2><p>Une question sur un soin, une disponibilité ou une livraison ? Écris-nous sur WhatsApp. Le message s’ouvre prérempli ; rien ne part avant que tu le valides dans WhatsApp.</p><p class="contact-note">Les prix affichés sont indicatifs. Pour les soins sans prix, nous te confirmerons le tarif, la disponibilité et les frais de livraison selon ta ville.</p></div><div class="contact-card"><span class="contact-country" id="contact-country">🇸🇳 Sénégal</span><a class="button button-wine" id="contact-whatsapp" href="https://wa.me/221789924266?text=Bonjour%20KOMA%20BEAUTY" target="_blank" rel="noopener">Écrire sur WhatsApp <span>↗</span></a><p id="contact-details">Paiement à la livraison, Wave ou Orange Money, à confirmer ensemble sur WhatsApp. Les frais de livraison sont confirmés selon ta ville.</p><span class="contact-phone" id="contact-phone">+221 78 992 42 66</span></div></div></section>
+</main>
+<footer class="footer"><div class="footer-top"><a class="wordmark" href="#top" aria-label="Koma Beauty"><img class="brand-logo" src="assets/koma-logo-complet.png" alt="Koma Beauty, produits cosmétiques et capillaires"></a><p>Les rituels du Maroc,<br>à portée de main.</p><a class="text-link" href="#top">Retour en haut ↑</a></div><div class="footer-bottom"><span>© KOMA BEAUTY 2026</span><div><a href="#univers">La boutique</a><a href="#rituel">Le rituel</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contact</a></div><span>Fait avec soin au Sénégal · Maroc</span></div></footer>
+</main>
+<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true"><div class="drawer-head"><div><span class="section-kicker">Ta sélection</span><h2 id="drawer-title">Le panier</h2></div><button class="close-btn" id="drawer-close" aria-label="Fermer">×</button></div><div class="drawer-body" id="drawer-body"></div><div class="drawer-foot" id="drawer-foot"></div></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
